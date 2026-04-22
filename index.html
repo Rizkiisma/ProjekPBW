@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnsikaFinder Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="unsika.png" alt="Logo" class="logo-img">
+            <h3>UnsikaFinder</h3>
+        </div>
+
+        <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" onclick="showSection('barang-section')">
+                    <i class="fas fa-th-large"></i> Semua Barang
+                </a>
+                <a href="#" class="nav-link" onclick="showSection('form-section')">
+                    <i class="fas fa-file-signature"></i> Form Pelapor
+                </a>
+                <a href="#" class="nav-link" onclick="showSection('riwayat-section')">
+                    <i class="fas fa-history"></i> Riwayat
+                </a>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+<main class="main-content">
+
+    
+<section id="barang-section" class="content-section">
+            <div class="dashboard-content">
+                <h2>Semua Barang</h2>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Cari nama barang...">
+                    <button onclick="handleSearch()" class="btn-primary">Cari</button>
+                </div>
+
+                <div class="category-list">
+                    <button class="cat-btn active">Semua</button>
+                    <button class="cat-btn">Dompet</button>
+                    <button class="cat-btn">Elektronik</button>
+                    <button class="cat-btn">Kunci</button>
+                    <button class="cat-btn">Pakaian</button>
+                </div>
+
+                <div class="tabs">
+                <button class="tab-link active" onclick="filterBarang('semua', this)">Semua</button>
+                <button class="tab-link" onclick="filterBarang('hilang', this)">Hilang</button>
+                <button class="tab-link" onclick="filterBarang('temuan', this)">Temuan</button>
+            </div>
+
+                <div class="card-container">
+    <div class="card">
+                        <div class="card-grid" id="itemGrid">
+            <div class="item-card">
+                <img src="01.jpg" alt="Jersey" class="card-img">
+                
+                <div class="card-content">
+                    <span class="tag-hilang">HILANG</span>
+                    <h3>Iphone 17 Pro Max</h3>
+                    <p class="category">Kategori: handphone</p>
+                    <p class="description">Warna Merah Maroon, wallpaper Ori, Masih di dalam dus</p>
+                    
+                    <hr>
+                    
+                    <ul class="item-details">
+                        <li>📍 <strong>Lokasi:</strong> Kantin Depan</li>
+                        <li>📅 <strong>Tanggal:</strong> 2026-04-22</li>
+                        <li>👤 <strong>Pelapor:</strong> Rizki</li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <button class="btn-wa">Chat WA</button>
+                        <button class="btn-done">Tandai Selesai</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="card">
+                                <div class="card-grid" id="itemGrid">
+            <div class="item-card">
+                <img src="01.jpg" alt="Jersey" class="card-img">
+                
+                <div class="card-content">
+                    <span class="tag-hilang">HILANG</span>
+                    <h3>Iphone 17 Pro Max</h3>
+                    <p class="category">Kategori: handphone</p>
+                    <p class="description">Warna Merah Maroon, wallpaper Ori, Masih di dalam dus</p>
+                    
+                    <hr>
+                    
+                    <ul class="item-details">
+                        <li>📍 <strong>Lokasi:</strong> Kantin Depan</li>
+                        <li>📅 <strong>Tanggal:</strong> 2026-04-22</li>
+                        <li>👤 <strong>Pelapor:</strong> bintang</li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <button class="btn-wa">Chat WA</button>
+                        <button class="btn-done">Tandai Selesai</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+                                        <div class="card-grid" id="itemGrid">
+            <div class="item-card">
+                <img src="01.jpg" alt="Jersey" class="card-img">
+                
+                <div class="card-content">
+                    <span class="tag-hilang">HILANG</span>
+                    <h3>Iphone 17 Pro Max</h3>
+                    <p class="category">Kategori: handphone</p>
+                    <p class="description">Warna Merah Maroon, wallpaper Ori, Masih di dalam dus</p>
+                    
+                    <hr>
+                    
+                    <ul class="item-details">
+                        <li>📍 <strong>Lokasi:</strong> Kantin Depan</li>
+                        <li>📅 <strong>Tanggal:</strong> 2026-04-22</li>
+                        <li>👤 <strong>Pelapor:</strong> Fitroh</li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <button class="btn-wa">Chat WA</button>
+                        <button class="btn-done">Tandai Selesai</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+
+        </section>
+
+    
+    <section id="form-section" class="content-section" style="display: none;">
+            <h2>Lapor Barang Temuan</h2>
+           <div class="form-container">
+            <form id="laporForm">
+                <form id="laporForm">
+                <div class="input-group">
+                    <label>Foto Barang</label>
+                    <div class="upload-area">
+                        <input type="file" id="foto_barang" accept="image/*" onchange="previewImage(event)">
+                        <div id="preview-container" class="preview-hidden">
+                            <img id="gambar-preview" src="#" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="jenis_laporan">Jenis Laporan</label>
+                    <select id="jenis_laporan">
+                        <option value="kehilangan">🚨 Saya Kehilangan Barang</option>
+                        <option value="temuan">✅ Saya Menemukan Barang</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="nama_barang">Nama Barang</label>
+                    <input type="text" id="nama_barang" placeholder="Masukkan nama barang" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="deskripsi">Deskripsi</label>
+                    <textarea id="deskripsi" placeholder="Deskripsikan barang secara detail..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="kategori">Kategori</label>
+                        <select id="kategori">
+                            <option value="elektronik">Elektronik</option>
+                            <option value="dompet">Dompet</option>
+                            <option value="kunci">Kunci</option>
+                            <option value="pakaian">Pakaian</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="lokasi">Lokasi</label>
+                        <input type="text" id="lokasi" placeholder="Contoh: Gedung A">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="nama_anda">Nama Anda</label>
+                    <input type="text" id="nama_anda" placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="input-group">
+                    <label for="whatsapp">No. WhatsApp (Contoh: 0858...)</label>
+                    <input type="number" id="whatsapp" placeholder="08xxxxxxxxx">
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">Simpan Laporan</button>
+                    <button type="button" class="btn-secondary" onclick="resetForm()">Batal</button>
+                </div>
+            </form>
+        </section>
+
+ 
+    <section id="riwayat-section" class="content-section" style="display: none;">
+            <h2>Riwayat Laporan Saya</h2>
+                <table class="history-table">
+                    <thead>
+                        <tr><th>Barang</th><th>Tanggal</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Dompet Kulit</td><td>20 Apr 2026</td><td><span class="badge">Selesai</span></td></tr>
+                    </tbody>
+                </table>
+        </section>
+</main>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
